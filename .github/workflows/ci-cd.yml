@@ -1,0 +1,36 @@
+name: CI/CD ProyectoNode
+
+on:
+  push:
+    # Cuando hay un push en la rama main
+    branches: [ main ]
+
+jobs:
+  build:
+    # Maquina ubuntu latest
+    runs-on: ubuntu-latest
+    steps:
+        # Clonar repo
+      - name: Clonar repositorio
+        uses: actions/checkout@v3
+
+        # Instalar node.js v18
+      - name: Instalar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+        # Instalar dependencias
+      - name: Instalar dependencias
+        run: npm install
+
+        # Ejecutar pruebas
+      - name: Ejecutar pruebas
+        run: npm test
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Despliegue
+        run: echo "Desplegando app"
